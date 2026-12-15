@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Any, Mapping, Sequence
 
@@ -48,6 +49,10 @@ def find_invalid_numeric(record: Mapping[str, Any]) -> list[tuple[str, str]]:
         try:
             number = float(value)
         except (TypeError, ValueError):
+            problems.append((key, f"{FIELD_LABELS[key]}不是有效数值：{value!r}"))
+            continue
+        if not math.isfinite(number):
+            # NaN / Infinity 能通过 float() 转换，但比较运算恒为 False，会绕过范围校验
             problems.append((key, f"{FIELD_LABELS[key]}不是有效数值：{value!r}"))
             continue
         if key == "amount" and number <= 0:

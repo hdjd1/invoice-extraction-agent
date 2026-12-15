@@ -58,6 +58,14 @@ class ValidateRecordTests(unittest.TestCase):
         record["amount"] = 0
         self.assertFalse(validate_record(record).ok)
 
+    def test_non_finite_numbers_are_invalid(self):
+        for value in ("NaN", "Infinity", float("nan"), float("inf")):
+            record = complete_record()
+            record["amount"] = value
+            result = validate_record(record)
+            self.assertFalse(result.ok, value)
+            self.assertIn("amount", [k for k, _ in result.invalid])
+
 
 class InvoiceGateTests(unittest.TestCase):
     def test_gate_blocks_missing_even_if_confirmed(self):

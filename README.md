@@ -1,7 +1,7 @@
 # 开票智能体 · LLM 抽取 × 校验闸门 × RPA 执行（脱敏复刻版）
 
 [![tests](https://github.com/hdjd1/invoice-extraction-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/hdjd1/invoice-extraction-agent/actions/workflows/tests.yml)
-[![python](https://img.shields.io/badge/python-3.9%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#本地运行)
+[![python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#本地运行)
 [![license](https://img.shields.io/badge/license-MIT-16A34A?style=flat-square)](LICENSE)
 
 > 一条自动化链路：**非结构化报文 → 结构化开票要素 → 缺失字段拦截 → 人工确认 → Excel 交接 → RPA 开票**
@@ -63,7 +63,7 @@ invoice-extraction-agent/
 
 ## 本地运行
 
-无第三方依赖，Python 3.9+ 即可：
+无第三方依赖，Python 3.10+ 即可：
 
 ```bash
 # 1. 跑演示：查看 6 条合成样本的校验与闸门输出

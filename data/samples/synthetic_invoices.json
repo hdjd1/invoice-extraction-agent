@@ -1,0 +1,74 @@
+[
+  {
+    "id": "S-001",
+    "note": "字段齐全，已人工确认",
+    "confirmed": true,
+    "fields": {
+      "invoice_title": "示例科技有限公司",
+      "tax_id": "SYNTH-TAX-0001",
+      "amount": 12800.0,
+      "tax_rate": 0.06,
+      "project_name": "示例项目-华东-2026"
+    }
+  },
+  {
+    "id": "S-002",
+    "note": "发票抬头为占位符（模型未能抽取），即使已确认也应拦截",
+    "confirmed": true,
+    "fields": {
+      "invoice_title": "__MISSING__",
+      "tax_id": "SYNTH-TAX-0002",
+      "amount": 4600.0,
+      "tax_rate": 0.06,
+      "project_name": "示例项目-华南-2026"
+    }
+  },
+  {
+    "id": "S-003",
+    "note": "税号为空（None）",
+    "confirmed": true,
+    "fields": {
+      "invoice_title": "示例商贸有限公司",
+      "tax_id": null,
+      "amount": 5600.5,
+      "tax_rate": 0.03,
+      "project_name": "示例服务项目-2026"
+    }
+  },
+  {
+    "id": "S-004",
+    "note": "金额不是有效数值，且费率为空",
+    "confirmed": true,
+    "fields": {
+      "invoice_title": "示例建筑有限公司",
+      "tax_id": "SYNTH-TAX-0004",
+      "amount": "待定",
+      "tax_rate": "",
+      "project_name": "示例工程项目-华北-2026"
+    }
+  },
+  {
+    "id": "S-005",
+    "note": "多个字段同时缺失",
+    "confirmed": true,
+    "fields": {
+      "invoice_title": "",
+      "tax_id": "__MISSING__",
+      "amount": 8800.0,
+      "tax_rate": 0.09,
+      "project_name": null
+    }
+  },
+  {
+    "id": "S-006",
+    "note": "字段齐全，但尚未经人工确认（闸门应停留在人工确认阶段）",
+    "confirmed": false,
+    "fields": {
+      "invoice_title": "示例物流有限公司",
+      "tax_id": "SYNTH-TAX-0006",
+      "amount": 3200.0,
+      "tax_rate": 0.06,
+      "project_name": "示例物流项目-西南-2026"
+    }
+  }
+]

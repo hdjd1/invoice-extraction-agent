@@ -1,0 +1,19 @@
+{
+  "_comment": "示例配置：按开票主体路由到不同的抽取模型与项目名称模板。subject_key / display_name 均为脱敏占位。",
+  "subjects": [
+    {
+      "subject_key": "subject_a",
+      "display_name": "主体 A（示例）",
+      "extract_model": "deepseek-v4.1-flash",
+      "prompt_file": "prompts/invoice_extract.md",
+      "project_name_templates": ["示例项目-{{region}}-{{year}}"]
+    },
+    {
+      "subject_key": "subject_b",
+      "display_name": "主体 B（示例）",
+      "extract_model": "glm-4.2",
+      "prompt_file": "prompts/invoice_extract.md",
+      "project_name_templates": ["示例项目（{{category}}）"]
+    }
+  ]
+}
